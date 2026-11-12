@@ -13,7 +13,30 @@ body { max-width: 700px; margin: 0 auto; padding: 1em; font-family: Arial, sans-
 <h1>Miniproject: Sensory dissonance across timbres</h1>
 <p>Marius Qvarnstrom</p>
 
-<p>I will implement Sethares' sensory dissonance model and test it against pleasantness ratings from a small listening test. The intervals from unison to octave are played with a harmonic and an inharmonic (bell-like) timbre. I expect the model to fit the ratings better for the harmonic timbre, because familiarity with Western intervals also affects what people like.</p>
+<h2>The model</h2>
+<p>Plomp and Levelt (1965) asked listeners to rate pairs of sine tones. Two tones far apart or exactly the same sound smooth, but two tones that are close enough to fall in the same critical band sound rough. The roughness is highest when the distance is about a quarter of the critical band.</p>
+<p>Sethares (2005) made a formula for this curve and used it on complex tones. A tone is described by its partials (frequencies and amplitudes). The dissonance of an interval is the sum of the roughness between every pair of partials in the two tones. By doing this for many intervals you get a dissonance curve, and the dips in the curve are the intervals the model predicts to be consonant.</p>
+<p>For harmonic tones the dips are at simple ratios like 2:1 (octave) and 3:2 (fifth), which is close to the intervals we use in Western music. If the partials are stretched, the dips move too. With partials at f&middot;n<sup>1.1</sup>, the model predicts that a stretched octave (about 2.14:1) is more consonant than the normal octave.</p>
+
+<h2>Why familiarity matters</h2>
+<p>The model only looks at roughness, so it says nothing about learning. But Western listeners hear the 12-tone equal-tempered intervals all the time, and McDermott et al. (2010) found that preferences for consonance are linked to harmonicity and to musical training. So with an inharmonic timbre there can be a conflict: the model prefers the stretched intervals, while familiarity pulls towards the normal ones. If listeners still prefer the normal octave and fifth, it suggests that roughness is not the whole story.</p>
+
+<h2>Hypotheses</h2>
+<p>H1: For the harmonic timbre, the model predictions correlate strongly with the pleasantness ratings.</p>
+<p>H2: For the inharmonic timbre, the correlation is weaker, and listeners rate the normal octave and fifth higher than the model predicts compared to the stretched versions.</p>
+<p>H3: Listeners with more musical training (Gold-MSI) follow the normal Western intervals more and the model less in the inharmonic condition.</p>
+
+<h2>Method</h2>
+<p>Implementation: I will write the model myself in Python based on the formula in Sethares (2005), and check that my dissonance curves match an existing implementation (the online calculator by Aykut Caglayan). I write it myself to understand how it works, and because I need the code to make the stimuli and get predictions for exactly those sounds.</p>
+<p>Stimuli: tones on C4 with 6 partials. The harmonic timbre has partials at f&middot;n and the inharmonic timbre at f&middot;n<sup>1.1</sup>. Both timbres are played at the 13 normal intervals from unison to octave. The inharmonic timbre is also played at a few stretched intervals where the model predicts dips (for example the stretched octave and fifth).</p>
+<p>Listening test: around 8-12 listeners rate how pleasant each interval sounds on a 1-7 scale, in random order, with the same headphones. They also fill in the Gold-MSI questionnaire (Müllensiefen et al., 2014) so I can measure musical training.</p>
+<p>Analysis: Spearman correlation between the model and the mean ratings for each timbre, a comparison of normal and stretched intervals for the inharmonic timbre, and a look at how this changes with Gold-MSI musical training.</p>
+
+<h2>References</h2>
+<p>McDermott, J. H., Lehr, A. J., &amp; Oxenham, A. J. (2010). Individual differences reveal the basis of consonance. <i>Current Biology, 20</i>(11), 1035-1041. https://doi.org/10.1016/j.cub.2010.04.019</p>
+<p>Müllensiefen, D., Gingras, B., Musil, J., &amp; Stewart, L. (2014). The musicality of non-musicians: An index for assessing musical sophistication in the general population. <i>PLoS ONE, 9</i>(2), e89642. https://doi.org/10.1371/journal.pone.0089642</p>
+<p>Plomp, R., &amp; Levelt, W. J. M. (1965). Tonal consonance and critical bandwidth. <i>The Journal of the Acoustical Society of America, 38</i>(4), 548-560. https://doi.org/10.1121/1.1909741</p>
+<p>Sethares, W. A. (2005). <i>Tuning, timbre, spectrum, scale</i> (2nd ed.). Springer.</p>
 
 </body>
 </html>
