@@ -39,11 +39,16 @@ def main():
     print(f"  inharmonic  {fit(inharmonic, average):.2f}")
 
     print("\nH2: mean rating, inharmonic timbre   normal  stretched")
-    pairs = {"octave": "12", "fifth": "07"}
+    pairs = {"fourth": "05", "fifth": "07", "octave": "12"}
     for name, number in pairs.items():
         a = average[f"inharmonic_{number}.wav"]
         b = average[f"inharmonic_stretched_{name}.wav"]
         print(f"  {name:<33}  {a:.2f}    {b:.2f}")
+
+    print("\nNot planned: mean over the 13 normal intervals   rating  dissonance")
+    for name, group in {"harmonic": harmonic, "inharmonic": inharmonic}.items():
+        rating = mean(average[s["file"]] for s in group)
+        print(f"  {name:<46} {rating:.2f}    {mean(float(s['dissonance']) for s in group):.2f}")
 
     # Above 0 = prefers the normal intervals, below 0 = prefers the stretched ones
     scores = {r["participant"]: int(r["gold_msi"]) for r in read(PARTICIPANTS)}

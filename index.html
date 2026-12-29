@@ -3,9 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Miniproject proposal</title>
+<title>Miniproject: Sensory dissonance across timbres</title>
 <style>
 body { max-width: 700px; margin: 0 auto; padding: 1em; font-family: Arial, sans-serif; line-height: 1.5; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #999; padding: 0.3em 0.8em; text-align: left; }
 </style>
 </head>
 <body>
@@ -27,12 +29,43 @@ body { max-width: 700px; margin: 0 auto; padding: 1em; font-family: Arial, sans-
 <p>H3: Listeners with more musical training (Gold-MSI) follow the normal Western intervals more and the model less in the inharmonic condition.</p>
 
 <h2>Method</h2>
-<p>Implementation: I will write the model myself in Python based on the formula in Sethares (2005), and check that my dissonance curves match an existing implementation (the online calculator by Aykut Caglayan). I write it myself to understand how it works, and because I need the code to make the stimuli and get predictions for exactly those sounds.</p>
-<p>Stimuli: tones on C4 with 6 partials. The harmonic timbre has partials at f&middot;n and the inharmonic timbre at f&middot;n<sup>1.1</sup>. Both timbres are played at the 13 normal intervals from unison to octave. The inharmonic timbre is also played at a few stretched intervals where the model predicts dips (for example the stretched octave and fifth).</p>
-<p>Listening test: around 8-12 listeners rate how pleasant each interval sounds on a 1-7 scale, in random order, with the same headphones. They also fill in the Gold-MSI questionnaire (Müllensiefen et al., 2014) so I can measure musical training.</p>
-<p>Analysis: Spearman correlation between the model and the mean ratings for each timbre, a comparison of normal and stretched intervals for the inharmonic timbre, and a look at how this changes with Gold-MSI musical training.</p>
+<p>Implementation: the model is written in Python. It is a port of the online calculator by Aykut Caglayan, which uses the formula from Sethares (2005). I compared 10 intervals with the calculator and got the same values. The same code makes the sounds, so the predictions are for exactly the sounds the listeners heard.</p>
+<p>Stimuli: two notes played together for 2 seconds, with C4 as the lowest note and 6 partials in each note. The harmonic timbre has partials at f&middot;n and the inharmonic timbre at f&middot;n<sup>1.1</sup>. Both timbres were played at the 13 normal intervals from unison to octave. The inharmonic timbre was also played with a stretched fourth, fifth and octave, where the model predicts dips. This gives 29 sounds.</p>
+<p>Listening test: 6 friends and family members took the test in a web browser. After three practice sounds they rated how pleasant each sound was from 1 to 7, in random order. Five listened on speakers and one on headphones. They also answered the 7 musical training questions from the Gold-MSI (Müllensiefen et al., 2014), which give a score from 7 to 49.</p>
+<p>Analysis: Spearman correlation between the model and the mean ratings for each timbre, a comparison of normal and stretched intervals, and correlations with the Gold-MSI score. The model is turned around so that a positive correlation means it fits.</p>
+
+<h2>Results</h2>
+<p>The Gold-MSI scores were between 7 and 33, with a mean of 19.</p>
+<p>H1 was not supported. The correlation between the model and the ratings was only 0.12 for the harmonic timbre. The model was right that the minor second would be the least pleasant (mean rating 2.8). But the listeners liked the major second (6.5), which the model says is the second roughest, and the minor seventh got the second lowest rating (4.3), even though the model says it is fairly smooth.</p>
+<p>H2 was not supported either. The correlation for the inharmonic timbre was 0.09, which is about as low as for the harmonic one. The listeners also did not prefer the normal intervals. The stretched ones were rated a bit higher:</p>
+<table>
+<tr><th>Inharmonic timbre</th><th>Normal</th><th>Stretched</th></tr>
+<tr><td>Fourth</td><td>2.7</td><td>3.8</td></tr>
+<tr><td>Fifth</td><td>3.2</td><td>4.0</td></tr>
+<tr><td>Octave</td><td>2.2</td><td>2.7</td></tr>
+</table>
+<p>Most of this difference comes from two of the six listeners.</p>
+<p>H3 could not be answered with 6 listeners. The correlation with musical training was 0.41 for preferring the normal intervals and -0.06 for the model fit, but with so few people this can easily be chance.</p>
+<p>I also noticed something I had not planned to test. All 6 listeners rated the inharmonic timbre lower than the harmonic one. Over the 13 normal intervals the mean rating was 5.5 for harmonic and 3.2 for inharmonic, while the model gives them almost the same dissonance (0.80 and 0.78).</p>
+
+<h2>Discussion</h2>
+<p>In this small test, roughness alone did not explain what the listeners found pleasant. The biggest difference was between the two timbres, and the model does not predict it. One possible reason is harmonicity. McDermott et al. (2010) found that listeners preferred sounds with harmonic partials, and that this preference was linked to liking consonant chords, while the dislike of beating was not. The listeners may also just be less used to the inharmonic sound.</p>
+<p>I expected familiarity to make the normal intervals win over the stretched ones, but that did not happen. The stretched intervals being rated slightly higher fits the model better than my hypothesis. It also fits Marjieh et al. (2024), who found in a much larger study that changing the timbre can change which intervals people prefer. The stretched octave does not fit though. The model says it is the smoothest sound of all, but it only got 2.7.</p>
+<p>For sound design this means that a low roughness value is not enough to know if a sound is pleasant. The model could still be useful for comparing tunings for one timbre, but this would need more testing.</p>
+
+<h2>Limitations</h2>
+<ul>
+<li>There were only 6 listeners, and they were friends and family, so this is a pilot test.</li>
+<li>Each sound was rated once, so single ratings are uncertain.</li>
+<li>The listeners used their own equipment, and I could not control the volume or the room.</li>
+<li>The sounds had the same signal level, but may not have sounded equally loud.</li>
+<li>The inharmonic sounds did not fade out like a real bell.</li>
+<li>All listeners were used to Western music, so the test cannot say much about culture.</li>
+</ul>
 
 <h2>References</h2>
+<p>Caglayan, A. <i>Sethares dissonance curve calculator</i>. https://www.aykutcaglayan.net/dissonance_curve.html</p>
+<p>Marjieh, R., Harrison, P. M. C., Lee, H., Deligiannaki, F., &amp; Jacoby, N. (2024). Timbral effects on consonance disentangle psychoacoustic mechanisms and suggest perceptual origins for musical scales. <i>Nature Communications, 15</i>, 1482. https://doi.org/10.1038/s41467-024-45812-z</p>
 <p>McDermott, J. H., Lehr, A. J., &amp; Oxenham, A. J. (2010). Individual differences reveal the basis of consonance. <i>Current Biology, 20</i>(11), 1035-1041. https://doi.org/10.1016/j.cub.2010.04.019</p>
 <p>Müllensiefen, D., Gingras, B., Musil, J., &amp; Stewart, L. (2014). The musicality of non-musicians: An index for assessing musical sophistication in the general population. <i>PLoS ONE, 9</i>(2), e89642. https://doi.org/10.1371/journal.pone.0089642</p>
 <p>Plomp, R., &amp; Levelt, W. J. M. (1965). Tonal consonance and critical bandwidth. <i>The Journal of the Acoustical Society of America, 38</i>(4), 548-560. https://doi.org/10.1121/1.1909741</p>
